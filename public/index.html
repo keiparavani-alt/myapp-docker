@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>My EKS App</title>
+</head>
+<body>
+  <h1>Hello from EKS</h1>
+
+  <form id="userForm">
+    <input type="text" id="name" placeholder="Enter your name" required />
+    <button type="submit">Save</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    document.getElementById("userForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+
+      const res = await fetch("/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name })
+      });
+
+      const data = await res.json();
+      document.getElementById("message").innerText = data.message;
+    });
+  </script>
+</body>
+</html>
